@@ -23,7 +23,7 @@ static const char *colors[][3]      = {
 
 static const char col_cyan[]	    = "#54487a";
 static const char col_dark[]        = "#1a1a1a";
-static const char col_gray[]        = "#3a3a3a";
+static const char col_gray[]        = "#bcbcbc";
 static const char col_light[]       = "#dddfff";
 static const char col_purple[]        = "#8d87b2";
 static const char *colors[][3]      = {
@@ -33,7 +33,7 @@ static const char *colors[][3]      = {
 };
 
 /* tagging */
-static const char *tags[] = { "1", "2", "3", "7", "8", "9", "0" };
+static const char *tags[] = { "0", "1", "2", "6", "7", "8", "9" };
 
 static const Rule rules[] = {
 	/* xprop(1):
@@ -72,20 +72,21 @@ static const Layout layouts[] = {
 
 /* commands */
 static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() */
-static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", dmenufont, "-nb", col_purple, "-nf", col_gray, "-sb", col_cyan, "-sf", col_light, NULL };
+static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", dmenufont, "-nb", col_dark, "-nf", col_gray, "-sb", col_cyan, "-sf", col_light, NULL };
 static const char *termcmd[]  = { "alacritty", NULL };
 
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
-	{ 0,    XF86XK_AudioRaiseVolume,      spawn,          SHCMD("pactl set-sink-volume @DEFAULT_SINK@ +5%") },
-	{ 0,    XF86XK_AudioLowerVolume,      spawn,          SHCMD("pactl set-sink-volume @DEFAULT_SINK@ -5%") },
+	{ 0,    XF86XK_AudioRaiseVolume,      spawn,          SHCMD("pactl set-sink-volume @DEFAULT_SINK@ +2%") },
+	{ 0,    XF86XK_AudioLowerVolume,      spawn,          SHCMD("pactl set-sink-volume @DEFAULT_SINK@ -2%") },
 	{ 0,    XF86XK_AudioMute,             spawn,          SHCMD("pactl set-sink-mute @DEFAULT_SINK@ toggle") },
-	{ 0,	XF86XK_MonBrightnessUp,       spawn,          SHCMD("brightnessctl set 10%+") },
-	{ 0,    XF86XK_MonBrightnessDown,     spawn,          SHCMD("brightnessctl set 10%-") },
-	{ MODKEY|ShiftMask,             XK_a,      spawn,          SHCMD("import /home/fanrri/data/scrshot/$(date -Iseconds).png") },
+	{ 0,	XF86XK_MonBrightnessUp,       spawn,          SHCMD("brightnessctl set 5%+") },
+	{ 0,    XF86XK_MonBrightnessDown,     spawn,          SHCMD("brightnessctl set 5%-") },
+	{ MODKEY|ShiftMask,             XK_a,      spawn,          SHCMD("import /home/fanrri/data/scrshot/$(date -Iseconds | head --bytes 19).png") },
 	{ MODKEY,                       XK_Return, spawn,          {.v = termcmd } },
 	{ MODKEY,                       XK_b,      togglebar,      {0} },
 	{ MODKEY,			XK_d,	   spawn,	   {.v = dmenucmd} },
+	{ MODKEY,			XK_v,	   spawn,	   SHCMD("clipmenu -fn 'Noto Sans:size=12' -nb '#1a1a1a' -nf '#bcbcbc' -sb '#54487a' -sf '#dddfff'") },
 	{ MODKEY,                       XK_j,      focusstack,     {.i = +1 } },
 	{ MODKEY,                       XK_k,      focusstack,     {.i = -1 } },
 	{ MODKEY,                       XK_o,      incnmaster,     {.i = +1 } },
@@ -106,7 +107,7 @@ static const Key keys[] = {
 	{ MODKEY,                       XK_period, focusmon,       {.i = +1 } },
 	{ MODKEY|ShiftMask,             XK_comma,  tagmon,         {.i = -1 } },
 	{ MODKEY|ShiftMask,             XK_period, tagmon,         {.i = +1 } },
-	TAGKEYS(                        XK_grave,                      0)
+	TAGKEYS(                        XK_grave,                  0)
 	TAGKEYS(                        XK_1,                      1)
 	TAGKEYS(                        XK_2,                      2)
 	TAGKEYS(                        XK_7,                      3)
@@ -132,4 +133,3 @@ static const Button buttons[] = {
 	{ ClkTagBar,            MODKEY,         Button1,        tag,            {0} },
 	{ ClkTagBar,            MODKEY,         Button3,        toggletag,      {0} },
 };
-
