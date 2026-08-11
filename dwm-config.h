@@ -9,27 +9,14 @@ static const int topbar             = 1;        /* 0 means bottom bar */
 static const char *fonts[]          = { "Noto Sans:size=13.5:antialias=true:autohint=true", "Noto Color Emoji:size=13.5" };
 static const char dmenufont[]       = "Noto Sans:size=13.5";
 
-/*
-static const char col_gray1[]       = "#222222";
-static const char col_gray2[]       = "#444444";
-static const char col_gray3[]       = "#bbbbbb";
-static const char col_gray4[]       = "#eeeeee";
-static const char col_cyan[]        = "#005577";
-static const char *colors[][3]      = {
-	[SchemeNorm] = { col_gray3, col_gray1, col_gray2 },
-	[SchemeSel]  = { col_gray4, col_cyan,  col_cyan  },
-};
-*/
-
 static const char col_cyan[]        = "#54487a";
 static const char col_dark[]        = "#1a1a1a";
-static const char col_black[]       = "#000000";
 static const char col_gray[]        = "#bcbcbc";
 static const char col_light[]       = "#dddfff";
 static const char col_purple[]      = "#8d87b2";
 static const char *colors[][3]      = {
         /*               fg           bg           border   */
-        [SchemeNorm] = { col_light,   col_black,    col_gray },
+        [SchemeNorm] = { col_light,   col_dark,    col_gray },
     	[SchemeSel]  = { col_dark,    col_purple,  col_cyan },
 };
 
