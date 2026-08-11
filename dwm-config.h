@@ -21,14 +21,15 @@ static const char *colors[][3]      = {
 };
 */
 
-static const char col_cyan[]	    = "#54487a";
+static const char col_cyan[]        = "#54487a";
 static const char col_dark[]        = "#1a1a1a";
+static const char col_black[]       = "#000000";
 static const char col_gray[]        = "#bcbcbc";
 static const char col_light[]       = "#dddfff";
-static const char col_purple[]        = "#8d87b2";
+static const char col_purple[]      = "#8d87b2";
 static const char *colors[][3]      = {
-	/*               fg           bg           border   */
-    	[SchemeNorm] = { col_light,   col_dark,    col_gray },
+        /*               fg           bg           border   */
+        [SchemeNorm] = { col_light,   col_black,    col_gray },
     	[SchemeSel]  = { col_dark,    col_purple,  col_cyan },
 };
 
